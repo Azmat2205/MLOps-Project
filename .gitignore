@@ -1,0 +1,24 @@
+# Python temporary files
+__pycache__/
+*.py[cod]
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# MLflow database
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+
+# Saved model files
+models/*.pkl
+
+# Python environments
+.venv/
+venv/
+env/
+
+# DVC cache
+.dvc/cache/
+Notebooks/mlruns/
+Sentiment Analysis for Mental Health (dataset)/*.csv
