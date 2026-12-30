@@ -1,0 +1,28 @@
+stages:
+
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - Sentiment Analysis for Mental Health (dataset)/Sentiment Analysis for Mental Health (original dataset).csv
+    outs:
+      - Sentiment Analysis for Mental Health (dataset)/preprocessed_data.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - Sentiment Analysis for Mental Health (dataset)/preprocessed_data.csv
+    outs:
+      - reports/training_summary.json
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - Sentiment Analysis for Mental Health (dataset)/preprocessed_data.csv
+      - models/mental_health_final_pipeline.pkl
+    metrics:
+      - reports/metrics.json
+    outs:
+      - reports/classification_report.txt

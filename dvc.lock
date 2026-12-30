@@ -1,0 +1,59 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: Sentiment Analysis for Mental Health (dataset)/Sentiment Analysis 
+        for Mental Health (original dataset).csv
+      hash: md5
+      md5: 1b946c8c12666c859a051a89893469b1
+      size: 31469558
+    - path: src/preprocess.py
+      hash: md5
+      md5: 04d046e76b105438d7ee6fe5bed15819
+      size: 2436
+    outs:
+    - path: Sentiment Analysis for Mental Health (dataset)/preprocessed_data.csv
+      hash: md5
+      md5: de45313401c47c3fb32ebd8e6b2128ef
+      size: 106253052
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: Sentiment Analysis for Mental Health (dataset)/preprocessed_data.csv
+      hash: md5
+      md5: de45313401c47c3fb32ebd8e6b2128ef
+      size: 106253052
+    - path: src/train.py
+      hash: md5
+      md5: 584c35e1f4aa2d9fc61e0c40c4f6c87d
+      size: 2281
+    outs:
+    - path: reports/training_summary.json
+      hash: md5
+      md5: 2d5c107450647eadb40ce65b6dcdbe5e
+      size: 257
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: Sentiment Analysis for Mental Health (dataset)/preprocessed_data.csv
+      hash: md5
+      md5: de45313401c47c3fb32ebd8e6b2128ef
+      size: 106253052
+    - path: models/mental_health_final_pipeline.pkl
+      hash: md5
+      md5: b040d60ea3012944c9346c4e3136d723
+      size: 909012
+    - path: src/evaluate.py
+      hash: md5
+      md5: a89824a6b158cbe3f2c41aad3c34ac63
+      size: 2039
+    outs:
+    - path: reports/classification_report.txt
+      hash: md5
+      md5: c5f895f34708f7b747697235f2ca54b1
+      size: 697
+    - path: reports/metrics.json
+      hash: md5
+      md5: fb60a8f757c3a050c98d9f156e04c80c
+      size: 74
