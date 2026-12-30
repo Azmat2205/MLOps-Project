@@ -57,3 +57,19 @@ stages:
       hash: md5
       md5: fb60a8f757c3a050c98d9f156e04c80c
       size: 74
+  monitor:
+    cmd: python src/monitor.py
+    deps:
+    - path: Sentiment Analysis for Mental Health (dataset)/preprocessed_data.csv
+      hash: md5
+      md5: de45313401c47c3fb32ebd8e6b2128ef
+      size: 106253052
+    - path: src/monitor.py
+      hash: md5
+      md5: aff4a1c8fc4dc0bdbf29c097fbfb63f3
+      size: 3071
+    outs:
+    - path: reports/data_drift_report.json
+      hash: md5
+      md5: c3da4cbfcd3f58223560a4bfc0874485
+      size: 561

@@ -26,3 +26,10 @@ stages:
       - reports/metrics.json
     outs:
       - reports/classification_report.txt
+  monitor:
+    cmd: python src/monitor.py
+    deps:
+      - src/monitor.py
+      - Sentiment Analysis for Mental Health (dataset)/preprocessed_data.csv
+    outs:
+      - reports/data_drift_report.json
